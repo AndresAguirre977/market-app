@@ -10,19 +10,34 @@ $id_number = $_POST['idnumber'];
 $e_mail = $_POST['email'];
 $p_wd = $_POST['passwd'];
 
-$enc_pass = password_hash($p_wd, PASSWORD_DEFAULT);
+//$enc_pass = password_hash($p_wd, PASSWORD_DEFAULT);
+$enc_pass = md5($p_wd);
 
+$check_email = "
+SELECT 
+   email
+FROM
+   users u 
+WHERE 
+   email = '$e_mail' or ide_number = '$id_number'
+LIMIT 1
+";
+$res_check =pg_query($conn, $check_email);
+if(pg_num_rows($res_check) > 0 ){
+  echo "<script>alert( 'User already exists !!')</scrip>";+
+  header('refresh:=url=signin.html');
+} else{    
 //step 3. create query to insert into
 $query = "
 INSERT INTO users (
 firstname,
-lastname
+lastname,
 mobile_number,
 ide_number,
 email,
 password
 ) VALUES ( 
-  '$f_name', '$l_name', '$m_number', '$id_number', '$e_mail', '$p_wd'
+  '$f_name', '$l_name', '$m_number', '$id_number', '$e_mail', '$enc_pass'
 
   )
   ";
@@ -38,4 +53,5 @@ password
   }else {
     echo "someting wrong!";
   }
+}
     ?>
