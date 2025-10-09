@@ -3,12 +3,12 @@
 //step 1. get database connection 
 require('../config/database.php');
 //step 2. Get form.data
-$f_name = $_POST['fname'];
-$l_name = $_POST['lname'];
-$m_number = $_POST['mnumber'];
-$id_number = $_POST['idnumber'];
-$e_mail = $_POST['email'];
-$p_wd = $_POST['passwd'];
+$f_name = trim ($_POST['fname']);
+$l_name = trim($_POST['lname']);
+$m_number = trim($_POST['mnumber']);
+$id_number = trim($_POST['idnumber']);
+$e_mail = trim($_POST['email']);
+$p_wd = trim($_POST['passwd']);
 
 //$enc_pass = password_hash($p_wd, PASSWORD_DEFAULT);
 $enc_pass = md5($p_wd);
@@ -22,7 +22,7 @@ WHERE
    email = '$e_mail' or ide_number = '$id_number'
 LIMIT 1
 ";
-$res_check =pg_query($conn, $check_email);
+$res_check =pg_query($conn_supa, $check_email);
 if(pg_num_rows($res_check) > 0 ){
   echo "<script>alert( 'User already exists !!')</scrip>";+
   header('refresh:=url=signin.html');
@@ -44,12 +44,13 @@ password
 
   //step 4. execute query
 
-  $res = pg_query($conn, $query);
+  $res = pg_query($conn_supa, $query);
 
   //step 5. validate result
 
   if($res){
-    echo "user been created succesfully !!!";
+    echo "user been created succesfully !!!";+
+    header('refresh:0;url=signin.html');
   }else {
     echo "someting wrong!";
   }
