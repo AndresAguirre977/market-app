@@ -1,0 +1,34 @@
+CREATE TABLE countries (
+id BIGSERIAL PRIMARY KEY,
+name VARCHAR(100) NOT NULL UNIQUE,
+created_at TIMESTAMPTZ DEFAULT now(),
+updated_at TIMESTAMPTZ DEFAULT now()
+);
+
+CREATE TABLE regions (
+id BIGSERIAL PRIMARY KEY,
+name VARCHAR(100) NOT NULL,
+country_id BIGINT NOT NULL,
+created_at TIMESTAMPTZ DEFAULT now(),
+updated_at TIMESTAMPTZ DEFAULT now(),
+CONSTRAINT fk_country
+FOREIGN KEY (country_id)
+REFERENCES countries (id)
+ON DELETE CASCADE
+);
+
+CREATE TABLE cities (
+id BIGSERIAL PRIMARY KEY,
+name VARCHAR(100) NOT NULL,
+region_id BIGINT NOT NULL,
+created_at TIMESTAMPTZ DEFAULT now(),
+updated_at TIMESTAMPTZ DEFAULT now(),
+CONSTRAINT fk_region
+FOREIGN KEY (region_id)
+REFERENCES regions (id)
+ON DELETE CASCADE
+);
+
+ALTER TABLE users
+ADD COLUMN birth_city_id BIGINT REFERENCES cities (id) ON DELETE SET NULL,
+ADD COLUMN expedition_city_id BIGINT REFERENCES cities (id) ON DELETE SET NULL;

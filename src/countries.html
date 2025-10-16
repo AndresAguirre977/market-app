@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registrar País</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; }
+    form { margin-bottom: 30px; }
+    table { margin: 0 auto; border-collapse: collapse; width: 60%; }
+    th, td { padding: 10px; border: 1px solid #444; text-align: center; }
+    th { background-color: #f2f2f2; }
+  </style>
+</head>
+<body>
+  <h2>Registrar País</h2>
+  <form method="POST" action="Countries.php">
+    <label>Nombre:</label><br>
+    <input type="text" name="name" required><br><br>
+
+    <label>Abreviatura:</label><br>
+    <input type="text" name="abbrev" maxlength="10" required><br><br>
+
+    <label>Código:</label><br>
+    <input type="text" name="code" maxlength="10" required><br><br>
+
+    <button type="submit">Guardar</button>
+  </form>
+
+  <hr>
+  <h3>Lista de países registrados</h3>
+
+  <!-- Aquí se traerán los registros de la BD -->
+  <iframe src="Countries.php" width="100%" height="300" style="border:none;"></iframe>
+</body>
+</html>
